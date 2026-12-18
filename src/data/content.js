@@ -176,6 +176,13 @@ export const footerLinks = [
 // Quando o site voltar, basta apagar o `offline: true` do projeto.
 export const offlineBadge = "Site fora do ar, em reparos";
 
+// Títulos dos grupos da lista de projetos (ver src/data/projectGroups.js).
+export const projectGroupLabels = {
+  live: "No ar",
+  dev: "Em desenvolvimento",
+  offline: offlineBadge,
+};
+
 // Descrições derivadas dos READMEs e do package.json de cada repositório.
 export const projects = [
   {
@@ -242,7 +249,7 @@ export const projects = [
   {
     tag: "Plataforma de compliance",
     image: "/card-conformia-site.jpg",
-    title: "Conform.IA",
+    title: "Conform.IA API",
     status: "Em desenvolvimento",
     
     desc: "API em Python com FastAPI, SQLAlchemy e PostgreSQL, documentada em Swagger, testada com Pytest e containerizada com Docker.",
