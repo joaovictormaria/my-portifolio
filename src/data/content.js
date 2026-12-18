@@ -172,6 +172,10 @@ export const footerLinks = [
   ...socialLinks,
 ];
 
+// Selo dos projetos com `offline: true`: o card perde o link e mostra este aviso.
+// Quando o site voltar, basta apagar o `offline: true` do projeto.
+export const offlineBadge = "Site fora do ar, em reparos";
+
 // Descrições derivadas dos READMEs e do package.json de cada repositório.
 export const projects = [
   {
@@ -187,6 +191,14 @@ export const projects = [
     image: "/card-velnox-app.jpg",
     desc: "Painel administrativo e PDV para estabelecimentos em modelo white label, com Prisma na camada de dados e pagamentos via Stripe.",
     url: "https://velnox.app.br/",
+    offline: true,
+  },
+  {
+    tag: "SaaS",
+    title: "Agenda Barber",
+    image: "/card-agenda-barber.jpg",
+    desc: "SaaS de agendamento para barbearias e salões: o cliente agenda pelo link, sem login, e recebe lembrete no WhatsApp; o profissional acompanha agenda e faturamento num PWA. Next.js, Supabase e Stripe.",
+    url: "https://minhagenda.velnoxia.com.br",
   },
   {
     tag: "Portifólio",
@@ -201,6 +213,7 @@ export const projects = [
     image: "/card-gabriel.png",
     desc: "Eu edito vídeos que prendem a atenção, geram confiança e fazem sua audiência crescer.",
     url: "https://portifoliogabriel.velnoxia.com.br",
+    offline: true,
   },
   {
     tag: "Web",
@@ -208,6 +221,7 @@ export const projects = [
     image: "/card-white-label.jpg",
     desc: "Versão white label do site da VELNOX.IA, construída em React, TypeScript e Tailwind sobre Vite.",
     url: "https://velnoxlabel.velnoxia.com.br",
+    offline: true,
   },
   {
     tag: "SaaS",
@@ -240,6 +254,7 @@ export const projects = [
     image: "/card-conjura.jpg",
     desc: "Ecossistema jurídico-educacional sobre cidadania digital e ECA Digital. Next.js e React no front; FastAPI, PostgreSQL e Redis no back.",
     url: "https://www.conjura.com.br",
+    offline: true,
   },
   {
     tag: "Portifólio",
@@ -247,6 +262,13 @@ export const projects = [
     image: "/card-clara.svg",
     desc: "Site institucional do escritório de advocacia, em React, TypeScript e Tailwind sobre Vite.",
     url: "https://www.claramachadoadvocacia.com.br",
+  },
+  {
+    tag: "Web",
+    title: "Biblioteca Mariana",
+    image: "/card-biblioteca-mariana.jpg",
+    desc: "Biblioteca de orações e devoções marianas. Site estático sem dependências, gerado por um script em Node.js que cria uma página com SEO próprio para cada oração.",
+    url: "https://bibliotecamariana.velnoxia.com.br",
   },
 ];
 export const testimonials = [];

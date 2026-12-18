@@ -10,7 +10,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import useScrollReveal from './hooks/useScrollReveal'
 import { features } from './data/content'
-import  Analytics  from "@vercel/analytics/next"
+import { Analytics } from '@vercel/analytics/react'
 
 export default function App() {
   useScrollReveal()
@@ -22,8 +22,9 @@ export default function App() {
         <Stack />
       </div>
 
-      {/* Faixas coloridas ficam fora do container para ocupar a tela toda. */}
-      <Services />
+      <div className="container">
+        <About />
+      </div>
 
       {features.showProjects && <Projects />}
 
@@ -33,9 +34,8 @@ export default function App() {
         </div>
       )}
 
-      <div className="container">
-        <About />
-      </div>
+      {/* Faixas coloridas ficam fora do container para ocupar a tela toda. */}
+      <Services />
 
       <Velnox />
       {features.showFaq && <Faq />}
@@ -44,7 +44,7 @@ export default function App() {
       <div className="container">
         <Footer />
       </div>
-      <Analytics/>
+      <Analytics />
     </div>
   )
 }

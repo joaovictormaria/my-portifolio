@@ -1,5 +1,5 @@
 import ImageSlot from './ImageSlot'
-import { projects } from '../data/content'
+import { offlineBadge, projects } from '../data/content'
 
 export default function Projects() {
   if (!projects.length) return null
@@ -17,6 +17,9 @@ export default function Projects() {
 
         <div className="projects__grid">
           {projects.map((p, i) => {
+            // Site fora do ar: o card fica sem link até o projeto voltar.
+            const isLink = Boolean(p.url) && !p.offline
+
             const body = (
               <>
                 <div className="project__media">
@@ -24,6 +27,12 @@ export default function Projects() {
                     <video className="project__video" src={p.video} autoPlay muted loop playsInline />
                   ) : (
                     <ImageSlot src={p.image} alt={p.title} placeholder={p.title} />
+                  )}
+                  {p.offline && (
+                    <span className="project__offline">
+                      <span className="project__offline-dot" aria-hidden="true" />
+                      {offlineBadge}
+                    </span>
                   )}
                 </div>
                 <div className="project__foot">
@@ -36,7 +45,7 @@ export default function Projects() {
                     <h3 className="project__title">{p.title}</h3>
                     <p className="project__desc">{p.desc}</p>
                   </div>
-                  {p.url && (
+                  {isLink && (
                     <span className="project__arrow" aria-hidden="true">
                       ↗
                     </span>
@@ -45,9 +54,11 @@ export default function Projects() {
               </>
             )
 
-            const cls = `project${i === 0 ? ' project--featured' : ''}${p.url ? ' project--link' : ''}`
+            const cls = `project${i === 0 ? ' project--featured' : ''}${isLink ? ' project--link' : ''}${
+              p.offline ? ' project--offline' : ''
+            }`
 
-            return p.url ? (
+            return isLink ? (
               <a className={cls} href={p.url} target="_blank" rel="noreferrer" key={p.title}>
                 {body}
               </a>
