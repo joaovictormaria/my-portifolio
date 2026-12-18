@@ -2165,7 +2165,8 @@ html.has-reveal .reveal.is-visible {
   filter: grayscale(1) brightness(0.6);
 }
 
-@media (max-width: 1000px) {
+/* Abaixo de ~1180 px o texto ao lado da miniatura fica estreito demais para 3 colunas. */
+@media (max-width: 1180px) {
   .projects__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
