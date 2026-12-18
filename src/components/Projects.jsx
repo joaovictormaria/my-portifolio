@@ -1,8 +1,70 @@
 import ImageSlot from './ImageSlot'
-import { offlineBadge, projects } from '../data/content'
+import { projects } from '../data/content'
+import { groupProjects } from '../data/projectGroups'
+
+const pad = (n) => String(n).padStart(2, '0')
+
+function ProjectCard({ project: p }) {
+  // Site fora do ar não entra aqui; sem URL (ex.: em desenvolvimento), o card não é link.
+  const isLink = Boolean(p.url)
+
+  const body = (
+    <>
+      <div className="project__thumb">
+        {p.video ? (
+          <video className="project__video" src={p.video} autoPlay muted loop playsInline />
+        ) : (
+          <ImageSlot src={p.image} alt={p.title} placeholder={p.title} />
+        )}
+      </div>
+      <div className="project__body">
+        <span className="project__tag">{p.tag}</span>
+        <div className="project__title-row">
+          <h4 className="project__title">{p.title}</h4>
+          {isLink && (
+            <span className="project__arrow" aria-hidden="true">
+              ↗
+            </span>
+          )}
+        </div>
+        <p className="project__desc">{p.desc}</p>
+      </div>
+    </>
+  )
+
+  return isLink ? (
+    <a className="project project--link" href={p.url} target="_blank" rel="noreferrer">
+      {body}
+    </a>
+  ) : (
+    <article className="project">{body}</article>
+  )
+}
+
+function OfflineChip({ project: p }) {
+  return (
+    <li className="project-chip">
+      {p.image && (
+        <img
+          className="project-chip__img"
+          src={p.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
+        />
+      )}
+      <span className="project-chip__name">{p.title}</span>
+    </li>
+  )
+}
 
 export default function Projects() {
   if (!projects.length) return null
+
+  const groups = groupProjects(projects)
 
   return (
     <section id="projetos" className="projects band reveal">
@@ -12,63 +74,31 @@ export default function Projects() {
           <p className="projects__lead">
             Produtos e sites que desenvolvi, do frontend à API.
           </p>
-          <span className="projects__count">{String(projects.length).padStart(2, '0')}</span>
+          <span className="projects__count">{pad(projects.length)}</span>
         </header>
 
-        <div className="projects__grid">
-          {projects.map((p, i) => {
-            // Site fora do ar: o card fica sem link até o projeto voltar.
-            const isLink = Boolean(p.url) && !p.offline
+        {groups.map((group) => (
+          <div className="projects__group" data-group={group.id} key={group.id}>
+            <h3 className="projects__group-head">
+              <span className="projects__group-label">{group.label}</span>{' '}
+              <span className="projects__group-count">{pad(group.items.length)}</span>
+            </h3>
 
-            const body = (
-              <>
-                <div className="project__media">
-                  {p.video ? (
-                    <video className="project__video" src={p.video} autoPlay muted loop playsInline />
-                  ) : (
-                    <ImageSlot src={p.image} alt={p.title} placeholder={p.title} />
-                  )}
-                  {p.offline && (
-                    <span className="project__offline">
-                      <span className="project__offline-dot" aria-hidden="true" />
-                      {offlineBadge}
-                    </span>
-                  )}
-                </div>
-                <div className="project__foot">
-                  <span className="project__num">{String(i + 1).padStart(2, '0')}</span>
-                  <div className="project__meta">
-                    <div className="project__labels">
-                      <span className="project__tag">{p.tag}</span>
-                      {p.status && <span className="project__status">{p.status}</span>}
-                    </div>
-                    <h3 className="project__title">{p.title}</h3>
-                    <p className="project__desc">{p.desc}</p>
-                  </div>
-                  {isLink && (
-                    <span className="project__arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  )}
-                </div>
-              </>
-            )
-
-            const cls = `project${i === 0 ? ' project--featured' : ''}${isLink ? ' project--link' : ''}${
-              p.offline ? ' project--offline' : ''
-            }`
-
-            return isLink ? (
-              <a className={cls} href={p.url} target="_blank" rel="noreferrer" key={p.title}>
-                {body}
-              </a>
+            {group.id === 'offline' ? (
+              <ul className="projects__offline">
+                {group.items.map((p) => (
+                  <OfflineChip project={p} key={p.title} />
+                ))}
+              </ul>
             ) : (
-              <article className={cls} key={p.title}>
-                {body}
-              </article>
-            )
-          })}
-        </div>
+              <div className="projects__grid">
+                {group.items.map((p) => (
+                  <ProjectCard project={p} key={p.title} />
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
       </div>
     </section>
   )
